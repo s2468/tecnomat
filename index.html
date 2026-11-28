@@ -145,7 +145,7 @@ details summary{cursor:pointer;color:var(--onbm);font-size:14px;margin-top:14px}
 <header>
  <div class="wrap top">
   <a class="logo" href="#inicio">Tecno<b>mat</b></a>
-  <nav id="nav"><a href="#inicio" data-v="inicio">Practicar</a><a href="#banco" data-v="banco">Banco</a><a href="#aportar" data-v="aportar">Aportar</a><a href="#moderar" data-v="moderar" hidden id="navmod">Moderar</a></nav>
+  <nav id="nav"><a href="#inicio" data-v="inicio">Practicar</a><a href="#banco" data-v="banco">Banco</a><a href="#datos" data-v="datos">Mis datos</a></nav>
   <div class="mode" id="mode"><i></i><span>Modo local: progreso en este navegador</span></div>
  </div>
  <div class="wrap hero" id="hero">
@@ -186,8 +186,8 @@ details summary{cursor:pointer;color:var(--onbm);font-size:14px;margin-top:14px}
   <div class="grid2">
    <div><h2>Últimos tests</h2><div id="hist"></div></div>
    <div><h2>Cómo funciona</h2>
-    <p>Cada pregunta del banco viene del Excel de la asignatura, con su clave y la explicación que tuviera. Al corregir puedes leer las explicaciones que han escrito los compañeros, votar las que te sirvan y añadir la tuya.</p>
-    <p>Si crees que una clave está mal, repórtala: el propietario la revisa y la corrige para todos. Las preguntas que propongas entran en el bloque <b>Aportadas</b> cuando se aprueban.</p>
+    <p>Cada pregunta del banco viene del Excel de la asignatura, con su clave y la explicación que tuviera. Las preguntas que no traían explicación llevan una <b>explicación del libro</b> generada: revísala con tus apuntes antes de darla por buena.</p>
+    <p>Elige un bloque o un modelo de examen (PEC 1, PEC 2, Final), ajusta cuántas preguntas quieres y practica. Tu progreso se guarda solo en este navegador.</p>
     <p class="note">Teclado: <b>V</b> verdadero, <b>F</b> falso, <b>B</b> en blanco, <b>Intro</b> o <b>→</b> siguiente, <b>←</b> anterior.</p>
    </div>
   </div>
@@ -205,34 +205,16 @@ details summary{cursor:pointer;color:var(--onbm);font-size:14px;margin-top:14px}
   <button class="btn ghost sm" id="more" hidden>Ver más</button>
  </section>
 
- <section id="v-aportar" class="sec" hidden>
-  <div class="grid2">
-   <div>
-    <h2>Proponer una pregunta</h2>
-    <form class="form" id="nf">
-     <label for="nft">Bloque</label><select class="in" id="nft"><option value="S">Soldadura</option><option value="D">Defectología</option><option value="C">Conformado</option><option value="X">Corrosión y otros</option><option value="E">Pregunta de examen</option></select>
-     <label for="nfq">Enunciado</label><textarea id="nfq" required maxlength="600" placeholder="Escribe la afirmación tal y como saldría en el test"></textarea>
-     <label for="nfa">Respuesta</label><select class="in" id="nfa"><option value="V">Verdadero</option><option value="F">Falso</option></select>
-     <label for="nfe">Explicación</label><textarea id="nfe" maxlength="2000" placeholder="Por qué es verdadera o falsa"></textarea>
-     <div><button class="btn" type="submit">Enviar a revisión</button></div>
-     <p class="note" id="nfro" hidden>Tienes acceso de solo lectura. Pide al propietario que te comparta la página como colaborador para poder aportar.</p>
-    </form>
-    <h2 style="margin-top:32px">Mis propuestas</h2><div id="mine"></div>
-   </div>
-   <div>
+ <section id="v-datos" class="sec" hidden>
+  <div style="max-width:560px">
     <h2>Mis datos</h2>
-    <p>Tu progreso se guarda solo. Aquí puedes sacar una copia (progreso y aportaciones hechas en modo local) o cargar una anterior.</p>
+    <p>Tu progreso se guarda solo en este navegador. Aquí puedes sacar una copia (por si cambias de dispositivo o limpias el navegador) o cargar una anterior.</p>
     <div class="tools"><button class="btn ghost sm" id="exp">Generar copia</button><button class="btn ghost sm" id="cpy" hidden>Copiar</button><a class="btn ghost sm" id="dl" hidden download="tecnomat-copia.json" style="text-decoration:none;display:inline-flex;align-items:center">Descargar</a><label class="btn ghost sm" style="display:inline-flex;align-items:center">Cargar copia<input type="file" id="imp" accept=".json,application/json" hidden></label></div>
     <textarea id="expout" readonly hidden style="margin-top:10px;font-size:13px;min-height:140px"></textarea>
     <h2 style="margin-top:32px">Estadísticas</h2><div id="stats"></div>
     <div class="tools"><button class="btn ghost sm" id="reset">Borrar mi progreso</button></div>
-    <p class="note" id="resetq" hidden>¿Seguro? Se borra tu progreso, racha e historial (no las aportaciones). <button class="lnk" id="reset2">Sí, borrar</button></p>
-   </div>
+    <p class="note" id="resetq" hidden>¿Seguro? Se borra tu progreso, racha e historial. <button class="lnk" id="reset2">Sí, borrar</button></p>
   </div>
- </section>
-
- <section id="v-moderar" class="sec" hidden>
-  <div class="grid2"><div><h2>Claves reportadas</h2><div id="reps"></div></div><div><h2>Preguntas propuestas</h2><div id="pend"></div></div></div>
  </section>
 </main>
 <div class="toast" id="toast" role="status"></div>
@@ -245,7 +227,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fmt=n=>Number(n).toLocaleString('es-ES',{maximumFractionDigits:2});
 const RAW=JSON.parse($('#qdata').textContent);
 const TEMA={S:'Soldadura',D:'Defectología',C:'Conformado',X:'Corrosión y otros',E:'Exámenes reales',A:'Aportadas'};
-const SCOPES=[['S','Soldadura',['S']],['D','Defectología',['D']],['C','Conformado',['C']],['X','Corrosión y otros',['X']],['PEC1','PEC 1',['S','D']],['PEC2','PEC 2',['C','X']],['FIN','Final',['S','D','C','X']],['E','Exámenes reales',['E']],['A','Aportadas',['A']]];
+const SCOPES=[['S','Soldadura',['S']],['D','Defectología',['D']],['C','Conformado',['C']],['X','Corrosión y otros',['X']],['PEC1','PEC 1',['S','D']],['PEC2','PEC 2',['C','X']],['FIN','Final',['S','D','C','X']],['E','Exámenes reales',['E']]];
 const FILTERS=[['all','Todas'],['smart','Repaso inteligente'],['new','No vistas'],['fail','Falladas'],['mark','Difíciles'],['noex','Sin explicación']];
 const LS='tecnomat.v1',LC='tecnomat.contrib';
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
@@ -290,14 +272,14 @@ const API={
  async delRep(id){if(db)await db.collection('rep').doc(id).delete();else{LOC.rep=LOC.rep.filter(r=>r.id!==id);saveLoc()}},
  async delQ(id){if(db)await db.collection('newq').doc(id).delete();else{LOC.newq=LOC.newq.filter(r=>r.id!==id);saveLoc();rebuild()}}
 };
-const wfail=e=>{if(e&&e.code==='invalid_argument'){canWrite=false;applyWrite()}toast(e&&e.code==='quota_exceeded'?'La base de datos está llena':'No se pudo guardar')};
+const wfail=e=>{if(e&&e.code==='invalid_argument')canWrite=false;toast(e&&e.code==='quota_exceeded'?'La base de datos está llena':'No se pudo guardar')};
 async function names(ids){const out={};if(!user||!db||!user.profiles){ids.forEach(i=>out[i]=i==='yo'?'Tú':'');return out}try{const p=await user.profiles(ids);ids.forEach(i=>out[i]=(p[i]&&p[i].name)||'')}catch(e){}return out}
 
 /* ---------- vistas ---------- */
 let cur='inicio';
-function show(v){cur=v;['inicio','test','res','banco','aportar','moderar'].forEach(x=>$('#v-'+x).hidden=x!==v);$('#hero').hidden=v!=='inicio';$$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(v==='test'||v==='res')&&a.dataset.v==='inicio'));
- if(v==='inicio')drawHome();if(v==='banco')drawBank(true);if(v==='aportar')drawAport();if(v==='moderar')drawMod();scrollTo(0,0)}
-function route(){const h=location.hash.slice(1);const v=['banco','aportar','moderar'].includes(h)?h:'inicio';if(v==='inicio'&&(cur==='test'||cur==='res')&&!h)return;show(v)}
+function show(v){cur=v;['inicio','test','res','banco','datos'].forEach(x=>$('#v-'+x).hidden=x!==v);$('#hero').hidden=v!=='inicio';$$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(v==='test'||v==='res')&&a.dataset.v==='inicio'));
+ if(v==='inicio')drawHome();if(v==='banco')drawBank(true);if(v==='datos')drawDatos();scrollTo(0,0)}
+function route(){const h=location.hash.slice(1);const v=['banco','datos'].includes(h)?h:'inicio';if(v==='inicio'&&(cur==='test'||cur==='res')&&!h)return;show(v)}
 addEventListener('hashchange',route);
 
 /* ---------- inicio ---------- */
@@ -359,27 +341,10 @@ async function drawFb(q,c){
  const a=ans(q),fb=$('#fb');const ok=c===a,bl=!c||c==='-';
  fb.innerHTML=`<div class="verdict ${bl?'bl':ok?'ok':'ko'}">${bl?'En blanco':ok?'Correcto':'Incorrecto'}: es ${a==='V'?'verdadera':'falsa'}</div>${keyfix[q.id]&&keyfix[q.id]!==q.a?'<p class="note">Clave corregida tras revisión (el Excel decía '+esc(q.a)+').</p>':''}
  ${q.e?`<div class="box"><h4>Explicación del banco</h4><p>${esc(q.e)}</p></div>`:''}${q.g?`<div class="box libro"><h4>Explicación del libro · generada, revísala</h4><p>${esc(q.g)}</p></div>`:''}${q.n?`<div class="box"><h4>Nota de un compañero en el Excel</h4><p>${esc(q.n)}</p></div>`:''}
- <div id="ai"></div><div id="exs"><p class="note">Cargando explicaciones de compañeros…</p></div>
- <div id="addx"${canWrite?'':' hidden'}><textarea id="xt" maxlength="3000" placeholder="Añade tu explicación: por qué es ${a==='V'?'verdadera':'falsa'}, en qué tema sale, un truco para recordarla…"></textarea></div>
- <div class="tools"><button class="btn sm" id="xs"${canWrite?'':' hidden'}>Publicar explicación</button>${sample?'<button class="btn ghost sm" id="askai">Explícamela con Claude</button>':''}<button class="btn ghost sm" id="rp"${canWrite?'':' hidden'}>Reportar clave</button></div>
- <div id="rpf" hidden><p class="note">¿Qué crees que es?</p><div class="row"><select class="in" id="rpc" style="width:auto"><option value="${a==='V'?'F':'V'}">${a==='V'?'Falsa':'Verdadera'}</option><option value="?">No está clara / mal redactada</option></select></div><textarea id="rpr" maxlength="1000" placeholder="Por qué (fuente, apuntes, examen…)" style="margin-top:8px"></textarea><div class="tools"><button class="btn sm" id="rps">Enviar reporte</button></div></div>`;
+ <div id="ai"></div>
+ ${sample?'<div class="tools"><button class="btn ghost sm" id="askai">Explícamela con Claude</button></div>':''}`;
  if(T.ai[q.id])showAI(q,T.ai[q.id],true);
- $('#xs')&&$('#xs').addEventListener('click',async()=>{const v=$('#xt').value.trim();if(v.length<3)return;try{await API.addEx(q.id,v,false);$('#xt').value='';toast('Explicación publicada');loadEx(q)}catch(e){wfail(e)}});
- $('#rp').addEventListener('click',()=>{$('#rpf').hidden=!$('#rpf').hidden});
- $('#rps').addEventListener('click',async()=>{try{await API.report(q.id,$('#rpc').value,$('#rpr').value.trim());$('#rpf').hidden=true;toast('Reporte enviado. Gracias')}catch(e){wfail(e)}});
  $('#askai')&&$('#askai').addEventListener('click',()=>askAI(q));
- loadEx(q);
-}
-async function loadEx(q){
- const box=$('#exs');if(!box)return;let ex=[],vs=[];
- try{[ex,vs]=await Promise.all([API.ex(q.id),API.votes(q.id)])}catch(e){box.innerHTML='<p class="note">No se pudieron cargar las explicaciones.</p>';return}
- if(!$('#exs')||BY.get(T.ids[T.i])!==q)return;
- const cnt={},mine=new Set();vs.forEach(v=>{cnt[v.ex]=(cnt[v.ex]||0)+1;if(v.by===sid())mine.add(v.ex)});
- ex.sort((x,y)=>(cnt[y.id]||0)-(cnt[x.id]||0)||x.ts-y.ts);
- if(!ex.length){box.innerHTML='<p class="note">Nadie ha explicado aún esta pregunta.</p>';return}
- box.innerHTML='<div class="box" style="border:0;padding:0"><h4>Explicaciones de compañeros</h4></div>'+ex.map(x=>`<div class="ex"><button class="vote${mine.has(x.id)?' on':''}" data-vx="${esc(x.id)}" aria-label="Me sirve"${canWrite?'':' disabled'}>${cnt[x.id]||0}<small>útil</small></button><div><p>${esc(x.text)}</p><span class="note" data-au="${esc(x.author)}">${x.ia?'Explicación de Claude guardada por ':''}${x.author===sid()?'Tú':'Compañero/a'}</span>${(x.author===sid()||owner)&&canWrite?` · <button class="lnk" data-dx="${esc(x.id)}">Borrar</button>`:''}</div></div>`).join('');
- const au=[...new Set(ex.map(x=>x.author).filter(a=>a!==sid()))];if(au.length){const nm=await names(au);$$('[data-au]',box).forEach(s=>{const n=nm[s.dataset.au];if(n)s.textContent=(s.textContent.startsWith('Explicación')?'Explicación de Claude guardada por ':'')+n})}
- box.onclick=async e=>{const v=e.target.closest('[data-vx]'),d=e.target.closest('[data-dx]');try{if(v){await API.vote(v.dataset.vx,q.id,!v.classList.contains('on'));loadEx(q)}if(d){await API.delEx(d.dataset.dx);loadEx(q)}}catch(err){wfail(err)}};
 }
 async function askAI(q){
  const b=$('#askai');if(b)b.disabled=true;const a=ans(q);
@@ -389,8 +354,7 @@ async function askAI(q){
  catch(e){showAI(q,e&&e.code==='rate_limited'?'Demasiadas consultas seguidas. Prueba en un minuto.':'Claude no está disponible ahora.',false);if(e&&e.code==='not_granted'){sample=null}}
  if(b)b.disabled=false;
 }
-function showAI(q,text,done){const el=$('#ai');if(!el||BY.get(T.ids[T.i])!==q)return;el.innerHTML=`<div class="box ai"><h4>Explicación de Claude (revísala con tus apuntes)</h4><p></p>${done&&canWrite?'<button class="lnk" id="aisave">Guardarla para todos</button>':''}</div>`;el.querySelector('p').textContent=text;
- const s=$('#aisave');if(s)s.addEventListener('click',async()=>{try{await API.addEx(q.id,text,true);toast('Guardada');loadEx(q);s.remove()}catch(e){wfail(e)}})}
+function showAI(q,text,done){const el=$('#ai');if(!el||BY.get(T.ids[T.i])!==q)return;el.innerHTML=`<div class="box ai"><h4>Explicación de Claude (revísala con tus apuntes)</h4><p></p></div>`;el.querySelector('p').textContent=text;}
 
 /* ---------- resultado ---------- */
 function finish(){if(!T||T.done)return;T.done=true;clearInterval(clockT);
@@ -421,40 +385,20 @@ $('#more').addEventListener('click',()=>{bankN+=100;drawBank()});
 const openRow=e=>{const r=e.target.closest('.qrow');if(!r)return;const q=BY.get(r.dataset.id);if(!q||!ans(q))return;startRun({ids:[q.id],label:'Ficha',inst:true})};
 $('#qlist').addEventListener('click',openRow);$('#qlist').addEventListener('keydown',e=>{if(e.key==='Enter')openRow(e)});
 
-/* ---------- aportar ---------- */
-function applyWrite(){$('#nfro').hidden=canWrite;$$('#nf button,#nf textarea,#nf select').forEach(x=>x.disabled=!canWrite)}
-function drawAport(){applyWrite();
- const mine=(db?newqDocs.filter(d=>d.by===sid()):LOC.newq).slice().sort((a,b)=>b.ts-a.ts);
- $('#mine').innerHTML=mine.length?mine.map(d=>`<div class="item"><p><span class="badge ${d.a==='F'?'F':''}">${esc(d.a)}</span>${esc(d.q)}</p><p class="note">${esc(TEMA[d.t]||'')} · ${!db||approved.includes(d.id)?'Aprobada':'Pendiente de revisión'}</p></div>`).join(''):'<div class="empty">Todavía no has propuesto preguntas.</div>';
+/* ---------- mis datos ---------- */
+function drawDatos(){
  const seen=Object.values(S.q),tot=seen.reduce((a,r)=>a+r[0],0),ok=seen.reduce((a,r)=>a+r[1],0),ko=seen.reduce((a,r)=>a+r[2],0);
  $('#stats').innerHTML=`<table><tbody><tr><td>Preguntas distintas vistas</td><td class="n">${fmt(seen.length)} de ${fmt(BANK.length)}</td></tr><tr><td>Respuestas dadas</td><td class="n">${fmt(tot)}</td></tr><tr><td>Acierto global</td><td class="n">${ok+ko?Math.round(ok/(ok+ko)*100)+'%':'–'}</td></tr><tr><td>Marcadas como difíciles</td><td class="n">${Object.keys(S.mark).length}</td></tr><tr><td>Tests terminados</td><td class="n">${S.hist.length}</td></tr></tbody></table>`}
-$('#nf').addEventListener('submit',async e=>{e.preventDefault();const q=$('#nfq').value.trim();if(q.length<8){toast('El enunciado es demasiado corto');return}
- try{await API.addQ({t:$('#nft').value,q,a:$('#nfa').value,e:$('#nfe').value.trim()});$('#nfq').value='';$('#nfe').value='';toast(db?'Enviada a revisión':'Añadida al bloque Aportadas');drawAport()}catch(err){wfail(err)}});
-$('#exp').addEventListener('click',()=>{const j=JSON.stringify({app:'tecnomat',v:1,fecha:new Date().toISOString(),progreso:S,local:LOC});const o=$('#expout');o.value=j;o.hidden=false;$('#cpy').hidden=false;if(!window.claude)try{const u=URL.createObjectURL(new Blob([j],{type:'application/json'}));$('#dl').href=u;$('#dl').hidden=false}catch(e){}});
+$('#exp').addEventListener('click',()=>{const j=JSON.stringify({app:'tecnomat',v:1,fecha:new Date().toISOString(),progreso:S});const o=$('#expout');o.value=j;o.hidden=false;$('#cpy').hidden=false;if(!window.claude)try{const u=URL.createObjectURL(new Blob([j],{type:'application/json'}));$('#dl').href=u;$('#dl').hidden=false}catch(e){}});
 $('#cpy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#expout').value);toast('Copiado')}catch(e){$('#expout').select();toast('Selecciona y copia el texto')}});
 $('#imp').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(j.app!=='tecnomat')throw 0;const P=merge(j.progreso);
  Object.entries(P.q).forEach(([k,r])=>{const c=S.q[k];if(!c||r[0]>c[0])S.q[k]=r});Object.assign(S.mark,P.mark);Object.entries(P.days).forEach(([k,v])=>S.days[k]=Math.max(S.days[k]||0,v));S.hist=S.hist.concat(P.hist).slice(-60);
- if(j.local&&!db){['ex','rep','newq'].forEach(k=>{const ids=new Set(LOC[k].map(x=>x.id));(j.local[k]||[]).forEach(x=>{if(!ids.has(x.id))LOC[k].push(x)})});Object.assign(LOC.votes,j.local.votes||{});saveLoc();rebuild()}
- save();flush();toast('Copia cargada');drawAport()}catch(err){toast('Ese archivo no es una copia de Tecnomat')}e.target.value=''});
+ save();flush();toast('Copia cargada');drawDatos()}catch(err){toast('Ese archivo no es una copia de Tecnomat')}e.target.value=''});
 $('#reset').addEventListener('click',()=>{$('#resetq').hidden=false});
-$('#reset2').addEventListener('click',()=>{S=merge({cfg:S.cfg});save();flush();$('#resetq').hidden=true;toast('Progreso borrado');drawAport()});
-
-/* ---------- moderar ---------- */
-function drawMod(){if(!owner){$('#reps').innerHTML='<div class="empty">Solo el propietario modera.</div>';$('#pend').innerHTML='';return}
- const reps=db?reports:LOC.rep;const by={};reps.forEach(r=>(by[r.qid]=by[r.qid]||[]).push(r));
- $('#reps').innerHTML=Object.keys(by).length?Object.entries(by).map(([qid,rs])=>{const q=BY.get(qid);if(!q)return'';const a=ans(q),o=a==='V'?'F':'V';return `<div class="item"><p><span class="badge ${a}">${a}</span><code>${esc(qid)}</code> ${esc(q.q)}</p>${rs.map(r=>`<p class="note">Propone ${r.claim==='?'?'revisar redacción':esc(r.claim)}${r.reason?': '+esc(r.reason):''}</p>`).join('')}<div class="tools"><button class="btn sm" data-fix="${esc(qid)}" data-to="${o}">Cambiar clave a ${o}</button>${keyfix[qid]?`<button class="btn ghost sm" data-unfix="${esc(qid)}">Volver a la del Excel</button>`:''}<button class="btn ghost sm" data-drop="${esc(rs.map(r=>r.id).join('|'))}">Descartar</button></div></div>`}).join(''):'<div class="empty">No hay reportes pendientes.</div>';
- const pend=db?newqDocs.filter(d=>!approved.includes(d.id)):[];
- $('#pend').innerHTML=!db?'<div class="empty">En modo local tus preguntas se añaden directamente.</div>':pend.length?pend.map(d=>`<div class="item"><p><span class="badge ${d.a==='F'?'F':''}">${esc(d.a)}</span>${esc(d.q)}</p><p class="note">${esc(TEMA[d.t]||'')}${d.e?' · '+esc(d.e):''}</p><div class="tools"><button class="btn sm" data-ok="${esc(d.id)}">Aprobar</button><button class="btn ghost sm" data-no="${esc(d.id)}">Rechazar</button></div></div>`).join(''):'<div class="empty">No hay propuestas pendientes.</div>'}
-$('#v-moderar').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;try{
- if(b.dataset.fix){const f=Object.assign({},keyfix,{[b.dataset.fix]:b.dataset.to});await API.mod('keyfix',{fixes:f});keyfix=f;const q=BY.get(b.dataset.fix);for(const r of (db?reports:LOC.rep).filter(r=>r.qid===b.dataset.fix))await API.delRep(r.id);toast('Clave cambiada')}
- if(b.dataset.unfix){const f=Object.assign({},keyfix);delete f[b.dataset.unfix];await API.mod('keyfix',{fixes:f});keyfix=f}
- if(b.dataset.drop){for(const id of b.dataset.drop.split('|'))await API.delRep(id)}
- if(b.dataset.ok){const ids=approved.concat(b.dataset.ok);await API.mod('approved',{ids});approved=ids;rebuild()}
- if(b.dataset.no)await API.delQ(b.dataset.no);
- drawMod()}catch(err){wfail(err)}});
+$('#reset2').addEventListener('click',()=>{S=merge({cfg:S.cfg});save();flush();$('#resetq').hidden=true;toast('Progreso borrado');drawDatos()});
 
 /* ---------- arranque ---------- */
-function setMode(sh){const m=$('#mode');m.classList.toggle('sh',sh);m.querySelector('span').textContent=sh?(canWrite?'Modo compartido: aportaciones visibles para la clase':'Modo compartido · solo lectura'):'Modo local: progreso en este navegador';$('#navmod').hidden=!owner}
+function setMode(sh){const m=$('#mode');m.classList.toggle('sh',sh);m.querySelector('span').textContent=sh?'Modo compartido · solo lectura':'Modo local: progreso en este navegador';}
 async function init(){
  rebuild();route();
  const C=window.claude;if(!C||!C.use){owner=true;setMode(false);return}
@@ -465,10 +409,8 @@ async function init(){
  const er=()=>{};
  db.doc('mod/keyfix').onSnapshot(s=>{keyfix=(s.exists&&s.data().fixes)||{};if(cur==='inicio')drawHome()},er);
  db.doc('mod/approved').onSnapshot(s=>{approved=(s.exists&&Array.isArray(s.data().ids)&&s.data().ids)||[];rebuild();if(cur==='inicio')drawHome()},er);
- db.collection('newq').limit(500).onSnapshot(s=>{newqDocs=s.docs.map(d=>Object.assign({id:d.id},d.data()));rebuild();if(cur==='moderar')drawMod();if(cur==='aportar')drawAport()},er);
- db.collection('ex').limit(1000).onSnapshot(s=>{exCount={};s.docs.forEach(d=>{const q=d.data().qid;exCount[q]=(exCount[q]||0)+1})},er);
- if(owner)db.collection('rep').limit(500).onSnapshot(s=>{reports=s.docs.map(d=>Object.assign({id:d.id},d.data()));if(cur==='moderar')drawMod()},er);
- setMode(true);applyWrite();if(cur==='inicio')drawHome();
+ db.collection('newq').limit(500).onSnapshot(s=>{newqDocs=s.docs.map(d=>Object.assign({id:d.id},d.data()));rebuild();if(cur==='inicio')drawHome()},er);
+ setMode(true);if(cur==='inicio')drawHome();
 }
 init();
 }
