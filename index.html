@@ -158,12 +158,12 @@ details summary{cursor:pointer;color:var(--onbm);font-size:14px;margin-top:14px}
    <div class="chips" id="filters"></div>
    <div class="lab">Cuántas y cómo corregir</div>
    <div class="row">
-    <select class="sel" id="n" aria-label="Número de preguntas"><option value="10">10 preguntas</option><option value="20">20 preguntas</option><option value="40">40 preguntas</option><option value="80">80 preguntas</option><option value="9999">Todas</option></select>
+    <select class="sel" id="n" aria-label="Número de preguntas"><option value="10">10 preguntas</option><option value="20">20 preguntas</option><option value="40">40 preguntas</option><option value="50">50 preguntas</option><option value="80">80 preguntas</option><option value="9999">Todas</option></select>
     <select class="sel" id="inst" aria-label="Corrección"><option value="1">Corregir al momento</option><option value="0">Corregir al final</option></select>
    </div>
    <div class="row" style="margin-top:16px"><button class="btn" id="go">Empezar</button><button class="btn ghost" id="sim" style="color:var(--onb)">Simulacro</button></div>
    <div class="avail" id="avail"></div>
-   <details><summary>Ajustes del simulacro y de la nota</summary>
+   <details open><summary>Simulacro y nota: nº de preguntas, tiempo y penalización</summary>
     <div class="row" style="margin-top:10px">
      <select class="sel" id="sn" aria-label="Preguntas del simulacro"><option value="20">20 preguntas</option><option value="30">30 preguntas</option><option value="40">40 preguntas</option><option value="50">50 preguntas</option></select>
      <select class="sel" id="smin" aria-label="Tiempo"><option value="0">Sin tiempo</option><option value="20">20 min</option><option value="30">30 min</option><option value="40">40 min</option><option value="60">60 min</option></select>
@@ -227,7 +227,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fmt=n=>Number(n).toLocaleString('es-ES',{maximumFractionDigits:2});
 const RAW=JSON.parse($('#qdata').textContent);
 const TEMA={S:'Soldadura',D:'Defectología',C:'Conformado',X:'Corrosión y otros',E:'Exámenes reales',A:'Aportadas'};
-const SCOPES=[['S','Soldadura',['S']],['D','Defectología',['D']],['C','Conformado',['C']],['X','Corrosión y otros',['X']],['PEC1','PEC 1',['S','D']],['PEC2','PEC 2',['C','X']],['FIN','Final',['S','D','C','X']],['E','Exámenes reales',['E']]];
+const SCOPES=[['S','Soldadura',['S']],['D','Defectología',['D']],['C','Conformado',['C']],['X','Corrosión y otros',['X']],['PEC1','PEC 1',['S','D']],['PEC2','PEC 2',['C','X']],['FIN','Final',['S','D','C','X']],['ALL','Todas (con exámenes reales)',['S','D','C','X','E']],['E','Exámenes reales',['E']]];
 const FILTERS=[['all','Todas'],['smart','Repaso inteligente'],['new','No vistas'],['fail','Falladas'],['mark','Difíciles'],['noex','Sin explicación']];
 const LS='tecnomat.v1',LC='tecnomat.contrib';
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
